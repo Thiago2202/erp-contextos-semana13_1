@@ -1,0 +1,6 @@
+MULTI
+HSET erp:vendas:carrinho:sessao:demo-13 CEL-001 1 CAM-001 2
+EXPIRE erp:vendas:carrinho:sessao:demo-13 1800
+EXEC
+HGETALL erp:vendas:carrinho:sessao:demo-13
+TTL erp:vendas:carrinho:sessao:demo-13
