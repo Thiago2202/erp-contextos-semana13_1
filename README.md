@@ -53,9 +53,3 @@ flowchart LR
 1. No checkout, Vendas confirma a reserva com Estoque e grava o pedido junto com o evento `VendaFinalizada` na mesma transação do armazenamento persistente. Com a confirmação registrada, Vendas remove a sessão do carrinho no Redis.
 2. Um processo lê os eventos pendentes e os publica na fila. O evento leva o ID do pedido, os SKUs, as quantidades e o valor total.
 3. Estoque recebe o evento e converte a reserva em baixa definitiva. Financeiro recebe o mesmo evento e emite a fatura. Se houver reentrega, Estoque verifica o ID do evento antes de aplicar a baixa, e Financeiro usa a restrição de unicidade de `pedido_id` para evitar duplicidade. Ao aplicar a baixa, Estoque grava o ID processado na mesma transação.
-
-## Reflexão sobre persistência poliglota
-
-Persistência poliglota é usar tipos diferentes de banco de dados no mesmo sistema conforme a necessidade de cada contexto. No ERP, o Financeiro precisa de transações para impedir cobrança sem saldo. O Estoque precisa consultar produtos com atributos diferentes. Vendas precisa ler e atualizar o carrinho rapidamente, com expiração automática.
-
-Escolher o banco de acordo com os dados e com a forma de acesso simplifica a modelagem e ajuda a evitar gargalos. Em troca, a equipe passa a cuidar de mais ferramentas e precisa lidar com atrasos e reentregas na integração. Por exemplo, a fatura pode aparecer alguns instantes depois da confirmação do pedido.
